@@ -138,21 +138,21 @@ const INITIAL_PRODUCTS: SuitProduct[] = [
       {
         id: 'noir-imperial-or',
         hex: '#d4af37',
-        imageUrl: '/src/assets/images/m1_valet_black_gold_isolated_1791391735267.png',
+        imageUrl: '/suits/m1_valet_black_gold_isolated_1791391735267.png',
         name: 'Noir Impérial & Or',
         priceDZD: 70000
       },
       {
         id: 'emeraude-imperial-or',
         hex: '#1f4230',
-        imageUrl: '/src/assets/images/m1_valet_emerald_gold_isolated_1791391748443.png',
+        imageUrl: '/suits/m1_valet_emerald_gold_isolated_1791391748443.png',
         name: 'Émeraude Impérial & Or',
         priceDZD: 70000
       },
       {
         id: 'bleu-nuit-imperial-or',
         hex: '#1b2c47',
-        imageUrl: '/src/assets/images/m1_valet_navy_gold_isolated_1791391764298.png',
+        imageUrl: '/suits/m1_valet_navy_gold_isolated_1791391764298.png',
         name: 'Bleu Nuit Impérial & Or',
         priceDZD: 70000
       }
@@ -172,21 +172,21 @@ const INITIAL_PRODUCTS: SuitProduct[] = [
       {
         id: 'blanc-imperial-or',
         hex: '#f2f0ec',
-        imageUrl: '/src/assets/images/m2_valet_white_black_isolated_1791391650071.png',
+        imageUrl: '/suits/m2_valet_white_black_isolated_1791391650071.png',
         name: 'Blanc Impérial & Or',
         priceDZD: 60000
       },
       {
         id: 'noir-imperial-argent',
         hex: '#7c8088',
-        imageUrl: '/src/assets/images/m2_valet_black_silver_isolated_1791391661296.png',
+        imageUrl: '/suits/m2_valet_black_silver_isolated_1791391661296.png',
         name: 'Noir Impérial & Argent',
         priceDZD: 60000
       },
       {
         id: 'bleu-imperial-argent',
         hex: '#193c82',
-        imageUrl: '/src/assets/images/m2_valet_royal_blue_isolated_1791391670961.png',
+        imageUrl: '/suits/m2_valet_royal_blue_isolated_1791391670961.png',
         name: 'Bleu Impérial & Argent',
         priceDZD: 60000
       }
@@ -235,6 +235,8 @@ async function startServer() {
   const PORT = 3000;
 
   app.use(express.json());
+  app.use('/suits', express.static(path.join(process.cwd(), 'public', 'suits')));
+  app.use('/src/assets', express.static(path.join(process.cwd(), 'src', 'assets')));
 
   app.get('/api/store', (_req, res) => {
     const db = loadDatabase();
